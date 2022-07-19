@@ -20,7 +20,7 @@ FROM
 ### 出力結果
 | id | member_name | team_id |
 | --- | --- | --- |
-| 1 | home | 1 |
+| 1 | ねこさん | 1 |
 
 ### SELECT
 * `SELECT id ,member_name ,team_id`
