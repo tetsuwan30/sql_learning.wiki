@@ -13,16 +13,25 @@ GROUP BY
 ;
 ```
 ### 出力結果
-| id | member_name | team_id |
-| --- | --- | --- |
-| 1 | ねこさん | 1 |
-
-### SELECT 項目を選ぶ
+| member_id | score_sum | match_count | match_unique_count |
+| --- | --- | --- | --- |
+| 1 | 25 | 5 | 2 |
+### GROUP BY グループごとにまとめる
 ```
-SELECT
-  id
-  ,member_name
-  ,team_id
+GROUP BY
+  member_id
+```
+### SUM 合計する
+```
+
+```
+### COUNT 数える
+```
+
+```
+### DISTINCT 重複を除いて数える
+```
+
 ```
 * 出力したい項目を選ぶ(SELECT)ために書きます
 * SELECTの後ろにカラム名を書きます
