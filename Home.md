@@ -3,3 +3,4 @@ Welcome to the sql_learning wiki!
 1. [[誰でも分かるデータの話]]
 1. [[BigQueryでSQLを学ぶ]]
 1. [[SELECT・FROM（基本的なSQLの書き方）]]
+1. [[WHERE（条件を指定する）]]
