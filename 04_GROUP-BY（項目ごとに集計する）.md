@@ -1,4 +1,4 @@
-### サンプルのSQL文：[scores](sample_scores/01_select_scores.sql)
+### サンプルのSQL文：[scores](https://github.com/tetsuwan30/sql_learning/blob/main/sample_scores/01_select_scores.sql)
 * scoresの一覧を出力する
 ```
 SELECT
