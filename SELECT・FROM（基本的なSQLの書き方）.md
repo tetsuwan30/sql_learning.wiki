@@ -1,4 +1,3 @@
-## 基本的なSQLの書き方（SELECT/FROM）
 ### サンプルのSQL文：[members](sample_scores/03_select_members.sql)
 * membersの一覧を出力する
 ```
