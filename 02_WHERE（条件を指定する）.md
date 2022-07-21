@@ -1,4 +1,4 @@
-### サンプルのSQL文：[matches](sample_scores/06_select_matches.sql)
+### サンプルのSQL文：[matches](https://github.com/tetsuwan30/sql_learning/blob/main/sample_scores/06_select_matches.sql)
 * matchesの一覧を期間を指定して出力する
 ```
 SELECT
