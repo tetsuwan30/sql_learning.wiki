@@ -1,4 +1,6 @@
-### サンプルのSQL文：[members](sample_scores/03_select_members.sql)
+### サンプルのSQL文：[members](https://github.com/tetsuwan30/sql_learning/blob/main/sample_scores/03_select_members.sql)
+
+
 * membersの一覧を出力する
 ```
 SELECT
