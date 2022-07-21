@@ -1,4 +1,4 @@
-### サンプルのSQL文：[scores_join_members](sample_scores/04_select_scores_join_members.sql)
+### サンプルのSQL文：[scores_join_members](https://github.com/tetsuwan30/sql_learning/blob/main/sample_scores/04_select_scores_join_members.sql)
 * チーム毎のメンバーの一覧を出力する
 ```
 SELECT
