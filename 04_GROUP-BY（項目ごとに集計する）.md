@@ -15,7 +15,9 @@ GROUP BY
 ### 出力結果
 | member_id | score_sum | match_count | match_unique_count |
 | --- | --- | --- | --- |
-| 1 | 25 | 5 | 2 |
+| 1 | 20 | 2 | 2 |
+| 2 | 20 | 2 | 2 |
+| 3 | 30 | 1 | 1 |
 ### GROUP BY グループごとにまとめる
 ```
 GROUP BY
