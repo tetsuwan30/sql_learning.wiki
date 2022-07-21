@@ -1,8 +1,8 @@
 Welcome to the sql_learning wiki!
 
-1. [[誰でも分かるデータの話]]
-1. [[BigQueryでSQLを学ぶ]]
-1. [[SELECT・FROM（基本的なSQLの書き方）]]
-1. [[WHERE（条件を指定する）]]
-1. [[ORDER BY（並び順を指定する）]]
-1. [[GROUP BY（項目ごとに集計する）]]
+* [[誰でも分かるデータの話]]
+* [[BigQueryでSQLを学ぶ]]
+* [[01_SELECT・FROM（テーブルから項目を出力する）]]
+* [[WHERE（条件を指定する）]]
+* [[ORDER BY（並び順を指定する）]]
+* [[GROUP BY（項目ごとに集計する）]]
