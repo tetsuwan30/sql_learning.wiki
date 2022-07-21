@@ -6,3 +6,4 @@ Welcome to the sql_learning wiki!
 * [[02_WHERE（条件を指定する）]]
 * [[03_ORDER BY（並び順を指定する）]]
 * [[04_GROUP BY（項目ごとに集計する）]]
+* [[05_INNER JOIN（テーブルをくっつける）]]
