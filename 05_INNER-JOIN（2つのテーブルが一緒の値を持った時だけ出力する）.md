@@ -15,15 +15,16 @@ FROM
 ### 出力結果
 | team_pos | team_name | member_id | member_name |
 | --- | --- | --- | --- |
-| 1 | 25 | 5 | 2 |
-### GROUP BY グループごとにまとめる
-```
-GROUP BY
-  member_id
-```
-### SUM 合計する
-```
+| 10 | ねこさんチーム | 1 | チャトラ |
+| 10 | ねこさんチーム | 2 | クロ |
+| 20 | いぬさんチーム | 3 | ワンタ |
+| 20 | いぬさんチーム | 4 | ブッチ |
+| 30 | ぶたさんチーム | 5 | カツ |
 
+### INNER JOIN
+```
+INNER JOIN sample_scores.members members
+   ON teams.id = members.team_id
 ```
 
 テーブル名に別名をつける
