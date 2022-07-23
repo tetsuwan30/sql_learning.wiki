@@ -35,12 +35,14 @@ GROUP BY
 * `SUM(`項目名`)`というように書きます
 * `AS `別の名前 という風に項目に新しい名前をつけます
 * 例では、scoreの合計を集計し、score_sumという新しい名前をつけています
-
 ### COUNT 数える
-```
-
-```
+`COUNT(match_id) AS match_count`
+* 同じグループの複数のレコードの特定の項目の数を数えます（COUNT）
+* そのグループのレコードの行数と同じになります
+* `COUNT(`項目名`)`というように書きます
 ### DISTINCT 重複を除いて数える
-```
+`COUNT(DISTINCT match_id) AS match_unique_count`
+* 同じグループの複数のレコードの特定の項目の値を重複を除いて（DISTINCT）数えます（COUNT）
+* 項目の値が同じだったら、複数レコードあったとしても、1件として数えます
+* `COUNT(DISTINCT `項目名`)`というように書きます
 
-```
