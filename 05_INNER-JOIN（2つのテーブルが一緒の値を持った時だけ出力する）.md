@@ -21,10 +21,23 @@ FROM
 | 20 | いぬさんチーム | 4 | ブッチ |
 | 30 | ぶたさんチーム | 5 | カツ |
 
-### INNER JOIN
+### INNER JOIN 2つのテーブルを指定する
 ```
+sample_scores.teams teams
 INNER JOIN sample_scores.members members
-   ON teams.id = members.team_id
 ```
-
-テーブル名に別名をつける
+* 2つのテーブルが一緒の値を持った時だけ出力します
+* テーブルA` INNER JOIN `テーブルB　と書きます
+* テーブルAのレコードとテーブルBのレコードをくっつけるという意味です。
+* テーブル名をつなげるととても長くなるので、テーブルに別名をつけます
+* テーブルA` `別名A` INNER JOIN `テーブルB` `別名B と書きます
+* 例では、sample_scores.teamsをteamsという別名に、sample_scores.membersをmembersという別名にしました
+* teamsでなくてもtmなどという別名でも構いません
+* 自分が分かりやすいような名前をつけましょう
+### ON 2つのテーブルをつなげる条件
+`ON teams.id = members.team_id`
+* 次にテーブルには複数のレコードがあるので、2つのテーブルのどのレコードをどうやってくっけるか、指定をします
+* `ON `テーブルA.項目a` = `テーブルB.項目b と書きます
+* 先ほど別名を作ったので、それを使うとさらに短く書けます
+* `ON `別名A.項目a` = `別名B.項目b
+* 例では、teamsのidとmembersのteam_idの項目の値が一緒だったらくっつきます
