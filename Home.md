@@ -7,6 +7,7 @@ Welcome to the sql_learning wiki!
   * [[SQLの文法]]
   * [[SELECT・FROM（テーブルから項目を出力する）]]
   * [[WHERE（条件を指定する）]]
+  * [[比較する演算子]]
   * [[ORDER BY（並び順を指定する）]]
   * [[GROUP BY（項目ごとに集計する）]]
   * [[INNER JOIN（2つのテーブルが一緒の値を持った時だけ出力する）]]
