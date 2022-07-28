@@ -4,6 +4,7 @@ Welcome to the sql_learning wiki!
   * [[テーブル（縦と横でデータを整理する）]]
   * [[データベース（複数のテーブルをSQLで集計する）]]
 * SQLの書き方（基本）
+  * [[SQLの文法]]
   * [[SELECT・FROM（テーブルから項目を出力する）]]
   * [[WHERE（条件を指定する）]]
   * [[ORDER BY（並び順を指定する）]]
