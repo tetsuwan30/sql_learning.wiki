@@ -18,4 +18,5 @@ Welcome to the sql_learning wiki!
 * SQLの書き方（応用）
   * [[CASE（場合分けして項目を出力する）]]
   * [[HAVING（集計結果に更に条件を指定する）]]
+  * [[サブクエリ（テーブルの中身がSQL）]]
   * [[WITH（サブクエリを事前に準備する）]]
