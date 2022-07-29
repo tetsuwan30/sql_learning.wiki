@@ -1,5 +1,5 @@
 ## BigQueryにテーブルを作る
-* BigQuery
+* [BigQuery](https://console.cloud.google.com/bigquery)
   * テーブルを作成して、データの集計を行うことができます
   * Googleスプレッドシートとは異なり、SQLを使って集計をすることができます
   * SQLは、データの集計を簡単に行う機能です
