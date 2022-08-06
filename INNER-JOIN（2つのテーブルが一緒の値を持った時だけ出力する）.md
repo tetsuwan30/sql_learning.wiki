@@ -41,3 +41,6 @@ INNER JOIN sample_scores.members members
 * 先ほど別名を作ったので、それを使うとさらに短く書けます
 * `ON `別名A.項目a` = `別名B.項目b
 * 例では、teamsのidとmembersのteam_idの項目の値が一緒だったらくっつきます
+
+---
+*  [[01_SQLの書き方（基本）]]に戻る
