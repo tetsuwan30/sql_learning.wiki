@@ -1,6 +1,6 @@
 # dbtのTips
 * 確認したバージョン
-```
+```sh
 % dbt --version
 Core:
   - installed: 1.2.0
@@ -39,7 +39,7 @@ Plugins:
   * tests
     テスト用のSQLを保存するフォルダ
 ## dbt CLI
-```
+```sh
 % dbt --version
 % dbt init [プロジェクトフォルダ]
 % dbt debug
@@ -47,3 +47,36 @@ Plugins:
 % dbt run
 % dbt test
 ```
+## テスト
+* dbtを使って、モデルのテストを行う
+* [Tests](https://docs.getdbt.com/docs/building-a-dbt-project/tests)
+* Singular testsとGeneric testsがある
+### Singular tests
+* testsフォルダにテスト用のSQLを書く
+
+### Generic tests
+* schema.ymlでテストしたいものに書く
+```yaml
+version: 2
+
+models:
+  - name: teams_all
+    description: "teams all"
+    columns:
+      - name: pos
+        description: "list postion"
+        tests:
+          - not_null
+      - name: id
+        description: "team id"
+        tests:
+          - unique
+          - not_null
+```
+* unique
+* not_null
+* accepted_values
+* relationships
+#### [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)
+
+#### [dbt_expectations](https://hub.getdbt.com/calogica/dbt_expectations/latest/)
