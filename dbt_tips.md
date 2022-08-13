@@ -99,9 +99,39 @@ models:
 ## dbt_utilsを使う
 * https://hub.getdbt.com/dbt-labs/dbt_utils/latest/
 
-### [equal_rowcount](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#equal_rowcount-source)
-### [fewer_rows_than](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#fewer_rows_than-source)
-### [equality](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#equality-source)
+### equal_rowcount / 他のモデルと、モデルの行数が同じか
+* モデルのテスト
+* そのモデルが他のモデルとおなじレコード数か？
+```YAML
+models:
+  - name: model_name
+    tests:
+      - dbt_utils.equal_rowcount:
+          compare_model: ref('other_table_name')
+```
+### fewer_rows_than / 他のモデルより、モデルの行数が少ないか
+* モデルのテスト
+* そのモデルが他のモデルより少ないレコード数か？
+```YAML
+models:
+  - name: model_name
+    tests:
+      - dbt_utils.fewer_rows_than:
+          compare_model: ref('other_table_name')
+```
+### equality / 複数の項目による結合の確認
+* 指定したテーブルにも同じ項目が入っているか
+* relationshipsは1つの項目だけだが、equalityは複数の項目による結合を確認できる
+```YAML
+models:
+  - name: model_name
+    tests:
+      - dbt_utils.equality:
+          compare_model: ref('other_table_name')
+          compare_columns:
+            - first_column
+            - second_column
+```
 ### [expression_is_true](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#expression_is_true-source)
 ### [recency](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#recency-source)
 ### [at_least_one](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#at_least_one-source)
