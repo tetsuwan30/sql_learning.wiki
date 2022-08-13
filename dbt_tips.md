@@ -100,7 +100,7 @@ models:
 * https://hub.getdbt.com/dbt-labs/dbt_utils/latest/
 
 ### equal_rowcount / 他のモデルと、モデルの行数が同じか
-* モデルのテスト
+#### モデルのテスト
 * そのモデルが他のモデルとおなじレコード数か？
 ```YAML
 models:
@@ -110,7 +110,7 @@ models:
           compare_model: ref('other_table_name')
 ```
 ### fewer_rows_than / 他のモデルより、モデルの行数が少ないか
-* モデルのテスト
+#### モデルのテスト
 * そのモデルが他のモデルより少ないレコード数か？
 ```YAML
 models:
@@ -120,6 +120,7 @@ models:
           compare_model: ref('other_table_name')
 ```
 ### equality / 複数の項目による結合の確認
+#### モデルのテスト
 * 指定したテーブルにも同じ項目が入っているか
 * relationshipsは1つの項目だけだが、equalityは複数の項目による結合を確認できる
 ```YAML
@@ -133,8 +134,27 @@ models:
             - second_column
 ```
 ### expression_is_true / 条件通りの結果になるか
-
-
+#### モデルのテスト
+* 全てのレコードで確認
+    * col_a + col_b = totalになるか
+```YAML
+models:
+  - name: model_name
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "col_a + col_b = total"
+```
+* 条件に該当するレコードだけ確認する
+    * col_a + col_b = totalになるか
+    * 2018/12/31以降にできたレコード
+```YAML
+models:
+  - name: model_name
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "col_a + col_b = total"
+          condition: "created_at > '2018-12-31'"
+```
 ### [recency](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#recency-source)
 ### [at_least_one](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#at_least_one-source)
 ### [not_constant](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#not_constant-source)
