@@ -53,7 +53,7 @@ Plugins:
 ## Singular tests
 * testsフォルダにテスト用のSQLを書く
 
-## Generic tests
+## Generic tests 標準
 * schema.ymlでテストしたいものに書く
 ```yaml
 version: 2
@@ -79,10 +79,21 @@ models:
 * 必ず値が入っているか
 ### accepted_values
 * 指定したいずれかの値が入っているか
+* statusの項目に、'placed', 'shipped', 'completed', 'returned'のいづれかの値が入っているか
+```YAML
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['placed', 'shipped', 'completed', 'returned']
+
+```
+
 ### relationships
 * 指定したテーブルにも同じ項目が入っているか
 * この項目を指定すれば、そのテーブルで参照することが出来るか
 
-### [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)
+## Generic tests dbt_utilsを使う
+* https://hub.getdbt.com/dbt-labs/dbt_utils/latest/
 
-### [dbt_expectations](https://hub.getdbt.com/calogica/dbt_expectations/latest/)
+## Generic tests dbt_expectationsを使う
+* https://hub.getdbt.com/calogica/dbt_expectations/latest/
