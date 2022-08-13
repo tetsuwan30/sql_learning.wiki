@@ -7,7 +7,8 @@
 |2| 必ず値が入っているか |標準| not_null |
 |3| 他のテーブルと結合できるか |標準| relationships |
 |4| 指定した値が入っているか |標準| accepted_values |
-|5| 条件通りの結果になるか | dbt_utils | expression_is_true |
+|5| 指定した値が入っていないか | dbt_utils | not_accepted_values |
+|6| 条件通りの結果になるか | dbt_utils | expression_is_true |
 
 # モデル
 
