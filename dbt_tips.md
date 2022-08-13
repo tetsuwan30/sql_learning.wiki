@@ -132,7 +132,9 @@ models:
             - first_column
             - second_column
 ```
-### [expression_is_true](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#expression_is_true-source)
+### expression_is_true / 条件通りの結果になるか
+
+
 ### [recency](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#recency-source)
 ### [at_least_one](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#at_least_one-source)
 ### [not_constant](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#not_constant-source)
