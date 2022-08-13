@@ -72,6 +72,7 @@ models:
           - unique
           - not_null
 ```
+## [[dbtのテストパターン]]
 ## 標準の機能を使う
 ### unique / ユニークな項目か
 ### not_null / 必ず値が入っているか
