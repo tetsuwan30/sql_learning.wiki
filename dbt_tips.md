@@ -1,4 +1,4 @@
-# dbtのTips
+* dbtのTips
 * 確認したバージョン
 ```sh
 % dbt --version
@@ -9,8 +9,7 @@ Plugins:
   - bigquery: 1.2.0 - Up to date!
 ```
 
-[TOC]
-## フォルダ・ファイルの構成
+# フォルダ・ファイルの構成
 * .dbt
   * profiles.yml
     設定ファイル
@@ -38,7 +37,7 @@ Plugins:
     モデルやテストで作成したSQLを保存するフォルダ
   * tests
     テスト用のSQLを保存するフォルダ
-## dbt CLI
+# dbt CLI
 ```sh
 % dbt --version
 % dbt init [プロジェクトフォルダ]
@@ -47,14 +46,14 @@ Plugins:
 % dbt run
 % dbt test
 ```
-## テスト
+# テスト
 * dbtを使って、モデルのテストを行う
 * [Tests](https://docs.getdbt.com/docs/building-a-dbt-project/tests)
 * Singular testsとGeneric testsがある
-### Singular tests
+## Singular tests
 * testsフォルダにテスト用のSQLを書く
 
-### Generic tests
+## Generic tests
 * schema.ymlでテストしたいものに書く
 ```yaml
 version: 2
@@ -73,10 +72,17 @@ models:
           - unique
           - not_null
 ```
-* unique
-* not_null
-* accepted_values
-* relationships
-#### [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)
+### unique
+* ユニークな項目か
+### not_null
+* nullでは無い項目か
+* 必ず値が入っているか
+### accepted_values
+* 指定したいずれかの値が入っているか
+### relationships
+* 指定したテーブルにも同じ項目が入っているか
+* この項目を指定すれば、そのテーブルで参照することが出来るか
 
-#### [dbt_expectations](https://hub.getdbt.com/calogica/dbt_expectations/latest/)
+### [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/)
+
+### [dbt_expectations](https://hub.getdbt.com/calogica/dbt_expectations/latest/)
