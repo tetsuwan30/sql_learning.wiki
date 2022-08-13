@@ -53,7 +53,7 @@ Plugins:
 ## Singular tests
 * testsフォルダにテスト用のSQLを書く
 
-## Generic tests 標準
+## Generic tests
 * schema.ymlでテストしたいものに書く
 ```yaml
 version: 2
@@ -72,13 +72,10 @@ models:
           - unique
           - not_null
 ```
-### unique
-* ユニークな項目か
-### not_null
-* nullでは無い項目か
-* 必ず値が入っているか
-### accepted_values
-* 指定したいずれかの値が入っているか
+## 標準の機能を使う
+### unique / ユニークな項目か
+### not_null / 必ず値が入っているか
+### accepted_values / 指定したいずれかの値が入っているか
 * statusの項目に、'placed', 'shipped', 'completed', 'returned'のいづれかの値が入っているか
 ```YAML
       - name: status
@@ -87,13 +84,36 @@ models:
               values: ['placed', 'shipped', 'completed', 'returned']
 
 ```
-
-### relationships
+### relationships / 結合の確認
 * 指定したテーブルにも同じ項目が入っているか
-* この項目を指定すれば、そのテーブルで参照することが出来るか
+* customer_idが、customersのテーブルのidと結合できるか
+```YAML
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('customers')
+              field: id
 
-## Generic tests dbt_utilsを使う
+```
+
+## dbt_utilsを使う
 * https://hub.getdbt.com/dbt-labs/dbt_utils/latest/
 
-## Generic tests dbt_expectationsを使う
+### [equal_rowcount](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#equal_rowcount-source)
+### [fewer_rows_than](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#fewer_rows_than-source)
+### [equality](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#equality-source)
+### [expression_is_true](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#expression_is_true-source)
+### [recency](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#recency-source)
+### [at_least_one](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#at_least_one-source)
+### [not_constant](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#not_constant-source)
+### [cardinality_equality](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#cardinality_equality-source)
+### [unique_where](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#unique_where-source)
+### [not_null_where](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#not_null_where-source)
+### [not_null_proportion](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#not_null_proportion-source)
+### [relationships_where](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#relationships_where-source)
+### [mutually_exclusive_ranges](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#mutually_exclusive_ranges-source)
+### [unique_combination_of_columns](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#unique_combination_of_columns-source)
+### [accepted_range](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/#accepted_range-source)
+
+## dbt_expectationsを使う
 * https://hub.getdbt.com/calogica/dbt_expectations/latest/
