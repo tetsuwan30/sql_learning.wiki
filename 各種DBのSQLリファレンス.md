@@ -6,7 +6,7 @@
 * SQLite : https://sqlite.org/lang.html
 * Oracle Database : https://docs.oracle.com/cd/F19136_01/sqlrf/
 * SQL Server : https://docs.microsoft.com/ja-jp/sql/t-sql/language-reference?view=sql-server-ver16
-* Teradata : https://docs.teradata.com/r/F5CROmXnIH5Eflmf~Dntbg/root
+* Teradata : https://docs.teradata.com/r/Q2WMXTJqoL~jEeVmyxK6Cg/root
 
 - [1. 各種DBとSQLリファレンスのリンク](#1-各種dbとsqlリファレンスのリンク)
 - [2. リファレンスの内容の構](#2-リファレンスの内容の構)
@@ -64,52 +64,136 @@
   - [6.12. パラレルクエリ](#612-パラレルクエリ)
 - [7. SQLite](#7-sqlite)
 - [8. Oracle Database](#8-oracle-database)
-  - [8.1. 1 Oracle SQLの概要](#81-1-oracle-sqlの概要)
-  - [8.2. 2 Oracle SQLの基本要素](#82-2-oracle-sqlの基本要素)
-  - [8.3. 3 疑似列](#83-3-疑似列)
-  - [8.4. 4 演算子](#84-4-演算子)
-  - [8.5. 5 式](#85-5-式)
-  - [8.6. 6 条件](#86-6-条件)
-  - [8.7. 7 ファンクション](#87-7-ファンクション)
-  - [8.8. 8 共通のSQL DDL句](#88-8-共通のsql-ddl句)
-  - [8.9. 9 SQL問合せおよび副問合せ](#89-9-sql問合せおよび副問合せ)
-  - [8.10. 10 SQL文: ADMINISTER KEY MANAGEMENTからALTER JAVA](#810-10-sql文-administer-key-managementからalter-java)
-  - [8.11. 11 SQL文: ALTER LIBRARYからALTER SESSION](#811-11-sql文-alter-libraryからalter-session)
-  - [8.12. 12 SQL文: ALTER SYNONYMからCOMMENT](#812-12-sql文-alter-synonymからcomment)
-  - [8.13. 13 SQL文: CREATE COMMITからCREATE JAVA](#813-13-sql文-create-commitからcreate-java)
-  - [8.14. 14 SQL文: CREATE LIBRARYからCREATE SCHEMA](#814-14-sql文-create-libraryからcreate-schema)
-  - [8.15. 15 SQL文: CREATE SEQUENCEからDROP CLUSTER](#815-15-sql文-create-sequenceからdrop-cluster)
-  - [8.16. 16 SQL文: DROP CONTEXTからDROP JAVA](#816-16-sql文-drop-contextからdrop-java)
-  - [8.17. 17 SQL文: DROP LIBRARYからDROP SYNONYM](#817-17-sql文-drop-libraryからdrop-synonym)
-  - [8.18. 18 SQL文: DROP TABLEからLOCK TABLE](#818-18-sql文-drop-tableからlock-table)
-  - [8.19. 19 SQL文: MERGEからUPDATE](#819-19-sql文-mergeからupdate)
-  - [8.20. A 構文図の読み方](#820-a-構文図の読み方)
-  - [8.21. B SQL操作時の自動ロックと手動ロックのメカニズム](#821-b-sql操作時の自動ロックと手動ロックのメカニズム)
-  - [8.22. C Oracleと標準SQL](#822-c-oracleと標準sql)
-  - [8.23. D Oracleの正規表現のサポート](#823-d-oracleの正規表現のサポート)
-  - [8.24. E Oracle SQLの予約語とキーワード](#824-e-oracle-sqlの予約語とキーワード)
-  - [8.25. F 詳細な例](#825-f-詳細な例)
+  - [8.1. Oracle SQLの概要](#81-oracle-sqlの概要)
+  - [8.2. Oracle SQLの基本要素](#82-oracle-sqlの基本要素)
+  - [8.3. 疑似列](#83-疑似列)
+  - [8.4. 演算子](#84-演算子)
+  - [8.5. 式](#85-式)
+  - [8.6. 条件](#86-条件)
+  - [8.7. ファンクション](#87-ファンクション)
+  - [8.8. 共通のSQL DDL句](#88-共通のsql-ddl句)
+  - [8.9. SQL問合せおよび副問合せ](#89-sql問合せおよび副問合せ)
+  - [8.10. SQL文: ADMINISTER KEY MANAGEMENTからALTER JAVA](#810-sql文-administer-key-managementからalter-java)
+  - [8.11. SQL文: ALTER LIBRARYからALTER SESSION](#811-sql文-alter-libraryからalter-session)
+  - [8.12. SQL文: ALTER SYNONYMからCOMMENT](#812-sql文-alter-synonymからcomment)
+  - [8.13. SQL文: CREATE COMMITからCREATE JAVA](#813-sql文-create-commitからcreate-java)
+  - [8.14. SQL文: CREATE LIBRARYからCREATE SCHEMA](#814-sql文-create-libraryからcreate-schema)
+  - [8.15. SQL文: CREATE SEQUENCEからDROP CLUSTER](#815-sql文-create-sequenceからdrop-cluster)
+  - [8.16. SQL文: DROP CONTEXTからDROP JAVA](#816-sql文-drop-contextからdrop-java)
+  - [8.17. SQL文: DROP LIBRARYからDROP SYNONYM](#817-sql文-drop-libraryからdrop-synonym)
+  - [8.18. SQL文: DROP TABLEからLOCK TABLE](#818-sql文-drop-tableからlock-table)
+  - [8.19. SQL文: MERGEからUPDATE](#819-sql文-mergeからupdate)
+  - [8.20. 構文図の読み方](#820-構文図の読み方)
+  - [8.21. SQL操作時の自動ロックと手動ロックのメカニズム](#821-sql操作時の自動ロックと手動ロックのメカニズム)
+  - [8.22. Oracleと標準SQL](#822-oracleと標準sql)
+  - [8.23. Oracleの正規表現のサポート](#823-oracleの正規表現のサポート)
+  - [8.24. Oracle SQLの予約語とキーワード](#824-oracle-sqlの予約語とキーワード)
+  - [8.25. 詳細な例](#825-詳細な例)
 - [9. SQL Server](#9-sql-server)
 - [10. Teradata](#10-teradata)
-  - [10.1. SQL関数、式、および述部の概要](#101-sql関数式および述部の概要)
-  - [10.2. 関数、演算子、式および述部](#102-関数演算子式および述部)
-  - [10.3. 集約関数](#103-集約関数)
-  - [10.4. 算術演算子/関数、三角関数、双曲線関数](#104-算術演算子関数三角関数双曲線関数)
-  - [10.5. 属性関数](#105-属性関数)
-  - [10.6. ビット/バイト操作関数](#106-ビットバイト操作関数)
-  - [10.7. 組み込み関数](#107-組み込み関数)
-  - [10.8. 比較演算子と関数](#108-比較演算子と関数)
-  - [10.9. CASE式](#109-case式)
-  - [10.10. ハッシュ関連の関数](#1010-ハッシュ関連の関数)
-  - [10.11. 論理述部](#1011-論理述部)
-  - [10.12. Null処理のための関数](#1012-null処理のための関数)
-  - [10.13. 順序付き分析関数/ウィンドウ集約関数](#1013-順序付き分析関数ウィンドウ集約関数)
-  - [10.14. 正規表現の関数](#1014-正規表現の関数)
-  - [10.15. 文字列演算子と関数](#1015-文字列演算子と関数)
-  - [10.16. ユーザー定義関数](#1016-ユーザー定義関数)
-  - [10.17. 弾性TCore関数](#1017-弾性tcore関数)
-  - [10.18. 表記規則](#1018-表記規則)
-  - [10.19. 追加情報](#1019-追加情報)
+  - [10.1. SQLデータ操作言語入門](#101-sqlデータ操作言語入門)
+    - [10.1.1. 変更と追加](#1011-変更と追加)
+  - [10.2. Select文](#102-select文)
+    - [10.2.1. SELECT](#1021-select)
+    - [10.2.2. SELECT AND CONSUME](#1022-select-and-consume)
+    - [10.2.3. SELECT ... INTO](#1023-select--into)
+    - [10.2.4. WITH DELETED ROWS](#1024-with-deleted-rows)
+    - [10.2.5. AS JSON](#1025-as-json)
+    - [10.2.6. Select List構文](#1026-select-list構文)
+    - [10.2.7. WITH修飾子](#1027-with修飾子)
+    - [10.2.8. FROM句](#1028-from句)
+    - [10.2.9. WHERE句](#1029-where句)
+    - [10.2.10. GROUP BY句](#10210-group-by句)
+    - [10.2.11. HAVING句](#10211-having句)
+    - [10.2.12. QUALIFY句](#10212-qualify句)
+    - [10.2.13. SAMPLE句](#10213-sample句)
+    - [10.2.14. EXPAND ON句](#10214-expand-on句)
+    - [10.2.15. ORDER BY句](#10215-order-by句)
+    - [10.2.16. WITH句](#10216-with句)
+    - [10.2.17. 検索条件内のSUBQUERYの指定](#10217-検索条件内のsubqueryの指定)
+    - [10.2.18. 相関subquery](#10218-相関subquery)
+    - [10.2.19. スカラー サブクエリー](#10219-スカラー-サブクエリー)
+  - [10.3. 外部データの操作](#103-外部データの操作)
+    - [10.3.1. 外部テーブルのクエリー](#1031-外部テーブルのクエリー)
+    - [10.3.2. 外部ファイルのクエリー](#1032-外部ファイルのクエリー)
+    - [10.3.3. WRITE_NOS](#1033-write_nos)
+  - [10.4. 集合演算子](#104-集合演算子)
+    - [10.4.1. SQL集合演算子](#1041-sql集合演算子)
+    - [10.4.2. 集合演算子のルール](#1042-集合演算子のルール)
+    - [10.4.3. 集合演算子の優先順位](#1043-集合演算子の優先順位)
+    - [10.4.4. ALLオプションの使用による重複行の保存](#1044-allオプションの使用による重複行の保存)
+    - [10.4.5. 集合結果の属性](#1045-集合結果の属性)
+    - [10.4.6. 派生テーブルでの集合演算子](#1046-派生テーブルでの集合演算子)
+    - [10.4.7. SUBQUERYでの集合演算子](#1047-subqueryでの集合演算子)
+    - [10.4.8. INSERT ... SELECT文での集合演算子](#1048-insert--select文での集合演算子)
+    - [10.4.9. ビュー定義における集合演算子](#1049-ビュー定義における集合演算子)
+    - [10.4.10. 集合演算子によって結合された問合わせ](#10410-集合演算子によって結合された問合わせ)
+    - [10.4.11. INTERSECT演算子](#10411-intersect演算子)
+    - [10.4.12. MINUS/EXCEPT演算子](#10412-minusexcept演算子)
+    - [10.4.13. UNION演算子](#10413-union演算子)
+  - [10.5. 結合式](#105-結合式)
+    - [10.5.1. 結合](#1051-結合)
+    - [10.5.2. 内部結合](#1052-内部結合)
+    - [10.5.3. 通常の内部結合](#1053-通常の内部結合)
+    - [10.5.4. 相互結合](#1054-相互結合)
+    - [10.5.5. 自己結合](#1055-自己結合)
+    - [10.5.6. 外部結合](#1056-外部結合)
+    - [10.5.7. 外部結合の定義](#1057-外部結合の定義)
+    - [10.5.8. 外部結合の関係代数](#1058-外部結合の関係代数)
+    - [10.5.9. 左外部結合](#1059-左外部結合)
+    - [10.5.10. 右外部結合](#10510-右外部結合)
+    - [10.5.11. 完全外部結合](#10511-完全外部結合)
+    - [10.5.12. 複数テーブルの結合](#10512-複数テーブルの結合)
+    - [10.5.13. 外部結合で使用するON句のコーディング](#10513-外部結合で使用するon句のコーディング)
+    - [10.5.14. 外部結合でのON句とWHERE句のコーディング](#10514-外部結合でのon句とwhere句のコーディング)
+    - [10.5.15. 外部結合のケース スタディ](#10515-外部結合のケース-スタディ)
+    - [10.5.16. ケース スタディの例](#10516-ケース-スタディの例)
+    - [10.5.17. 適切な応答セットを判別するための手法](#10517-適切な応答セットを判別するための手法)
+    - [10.5.18. 外部結合を使用するための指針](#10518-外部結合を使用するための指針)
+    - [10.5.19. 構文規則](#10519-構文規則)
+    - [10.5.20. 文の独立性のサポート](#10520-文の独立性のサポート)
+    - [10.5.21. NULL](#10521-null)
+    - [10.5.22. ABORT](#10522-abort)
+    - [10.5.23. BEGIN TRANSACTION](#10523-begin-transaction)
+    - [10.5.24. CALL](#10524-call)
+    - [10.5.25. CHECKPOINT](#10525-checkpoint)
+    - [10.5.26. COMMENT (コメント取得形式)](#10526-comment-コメント取得形式)
+    - [10.5.27. COMMIT](#10527-commit)
+    - [10.5.28. DELETE](#10528-delete)
+    - [10.5.29. ECHO](#10529-echo)
+    - [10.5.30. END TRANSACTION](#10530-end-transaction)
+    - [10.5.31. EXECUTE (マクロ形式)](#10531-execute-マクロ形式)
+    - [10.5.32. INSERT/INSERT ... SELECT](#10532-insertinsert--select)
+    - [10.5.33. LOCKINGリクエスト修飾子](#10533-lockingリクエスト修飾子)
+    - [10.5.34. MERGE](#10534-merge)
+    - [10.5.35. ROLLBACK](#10535-rollback)
+    - [10.5.36. UPDATE](#10536-update)
+    - [10.5.37. UPDATE (Upsert形式)](#10537-update-upsert形式)
+    - [10.5.38. USINGリクエスト修飾子](#10538-usingリクエスト修飾子)
+    - [10.5.39. 問合わせおよびワークロード分析の文](#10539-問合わせおよびワークロード分析の文)
+    - [10.5.40. COLLECT DEMOGRAPHICS](#10540-collect-demographics)
+    - [10.5.41. COLLECT STATISTICS(QCD形式)](#10541-collect-statisticsqcd形式)
+    - [10.5.42. DROP STATISTICS (QCD形式)](#10542-drop-statistics-qcd形式)
+    - [10.5.43. DUMP EXPLAIN](#10543-dump-explain)
+    - [10.5.44. EXPLAINリクエスト修飾子](#10544-explainリクエスト修飾子)
+    - [10.5.45. INITIATE INDEX ANALYSIS](#10545-initiate-index-analysis)
+    - [10.5.46. INITIATE PARTITION ANALYSIS](#10546-initiate-partition-analysis)
+    - [10.5.47. INSERT EXPLAIN](#10547-insert-explain)
+    - [10.5.48. RESTART INDEX ANALYSIS](#10548-restart-index-analysis)
+  - [10.6. 表記規則](#106-表記規則)
+    - [10.6.1. 構文の読み方](#1061-構文の読み方)
+    - [10.6.2. このマニュアルで使用している文字簡略表記](#1062-このマニュアルで使用している文字簡略表記)
+  - [10.7. パフォーマンスに関する考慮事項](#107-パフォーマンスに関する考慮事項)
+    - [10.7.1. DML文の行数のログ](#1071-dml文の行数のログ)
+    - [10.7.2. INSERT ...SELECTリクエストの最適化](#1072-insert-selectリクエストの最適化)
+    - [10.7.3. バルクSQLエラー ロギング](#1073-バルクsqlエラー-ロギング)
+    - [10.7.4. TOP n行](#1074-top-n行)
+    - [10.7.5. 再帰的問合わせの使用](#1075-再帰的問合わせの使用)
+    - [10.7.6. サンプリング方式](#1076-サンプリング方式)
+    - [10.7.7. DISTINCTと複数DISTINCT集約](#1077-distinctと複数distinct集約)
+    - [10.7.8. マージ結合とパフォーマンス](#1078-マージ結合とパフォーマンス)
+  - [10.8. 追加情報](#108-追加情報)
+    - [10.8.1. Teradataリンク](#1081-teradataリンク)
 
 # 2. リファレンスの内容の構
 # 3. BigQuery
@@ -383,31 +467,31 @@
 * VACUUM
 * WITH clause
 # 8. Oracle Database
-## 8.1. 1 Oracle SQLの概要
-## 8.2. 2 Oracle SQLの基本要素
-## 8.3. 3 疑似列
-## 8.4. 4 演算子
-## 8.5. 5 式
-## 8.6. 6 条件
-## 8.7. 7 ファンクション
-## 8.8. 8 共通のSQL DDL句
-## 8.9. 9 SQL問合せおよび副問合せ
-## 8.10. 10 SQL文: ADMINISTER KEY MANAGEMENTからALTER JAVA
-## 8.11. 11 SQL文: ALTER LIBRARYからALTER SESSION
-## 8.12. 12 SQL文: ALTER SYNONYMからCOMMENT
-## 8.13. 13 SQL文: CREATE COMMITからCREATE JAVA
-## 8.14. 14 SQL文: CREATE LIBRARYからCREATE SCHEMA
-## 8.15. 15 SQL文: CREATE SEQUENCEからDROP CLUSTER
-## 8.16. 16 SQL文: DROP CONTEXTからDROP JAVA
-## 8.17. 17 SQL文: DROP LIBRARYからDROP SYNONYM
-## 8.18. 18 SQL文: DROP TABLEからLOCK TABLE
-## 8.19. 19 SQL文: MERGEからUPDATE
-## 8.20. A 構文図の読み方
-## 8.21. B SQL操作時の自動ロックと手動ロックのメカニズム
-## 8.22. C Oracleと標準SQL
-## 8.23. D Oracleの正規表現のサポート
-## 8.24. E Oracle SQLの予約語とキーワード
-## 8.25. F 詳細な例
+## 8.1. Oracle SQLの概要
+## 8.2. Oracle SQLの基本要素
+## 8.3. 疑似列
+## 8.4. 演算子
+## 8.5. 式
+## 8.6. 条件
+## 8.7. ファンクション
+## 8.8. 共通のSQL DDL句
+## 8.9. SQL問合せおよび副問合せ
+## 8.10. SQL文: ADMINISTER KEY MANAGEMENTからALTER JAVA
+## 8.11. SQL文: ALTER LIBRARYからALTER SESSION
+## 8.12. SQL文: ALTER SYNONYMからCOMMENT
+## 8.13. SQL文: CREATE COMMITからCREATE JAVA
+## 8.14. SQL文: CREATE LIBRARYからCREATE SCHEMA
+## 8.15. SQL文: CREATE SEQUENCEからDROP CLUSTER
+## 8.16. SQL文: DROP CONTEXTからDROP JAVA
+## 8.17. SQL文: DROP LIBRARYからDROP SYNONYM
+## 8.18. SQL文: DROP TABLEからLOCK TABLE
+## 8.19. SQL文: MERGEからUPDATE
+## 8.20. 構文図の読み方
+## 8.21. SQL操作時の自動ロックと手動ロックのメカニズム
+## 8.22. Oracleと標準SQL
+## 8.23. Oracleの正規表現のサポート
+## 8.24. Oracle SQLの予約語とキーワード
+## 8.25. 詳細な例
 # 9. SQL Server
 * BULK INSERT (Transact-SQL)
 * SELECT (Transact-SQL)
@@ -428,22 +512,106 @@
 * WHERE (Transact-SQL)
 * WITH common_table_expression (Transact-SQL)
 # 10. Teradata
-## 10.1. SQL関数、式、および述部の概要
-## 10.2. 関数、演算子、式および述部
-## 10.3. 集約関数
-## 10.4. 算術演算子/関数、三角関数、双曲線関数
-## 10.5. 属性関数
-## 10.6. ビット/バイト操作関数
-## 10.7. 組み込み関数
-## 10.8. 比較演算子と関数
-## 10.9. CASE式
-## 10.10. ハッシュ関連の関数
-## 10.11. 論理述部
-## 10.12. Null処理のための関数
-## 10.13. 順序付き分析関数/ウィンドウ集約関数
-## 10.14. 正規表現の関数
-## 10.15. 文字列演算子と関数
-## 10.16. ユーザー定義関数
-## 10.17. 弾性TCore関数
-## 10.18. 表記規則
-## 10.19. 追加情報
+## 10.1. SQLデータ操作言語入門
+### 10.1.1. 変更と追加
+## 10.2. Select文
+### 10.2.1. SELECT
+### 10.2.2. SELECT AND CONSUME
+### 10.2.3. SELECT ... INTO
+### 10.2.4. WITH DELETED ROWS
+### 10.2.5. AS JSON
+### 10.2.6. Select List構文
+### 10.2.7. WITH修飾子
+### 10.2.8. FROM句
+### 10.2.9. WHERE句
+### 10.2.10. GROUP BY句
+### 10.2.11. HAVING句
+### 10.2.12. QUALIFY句
+### 10.2.13. SAMPLE句
+### 10.2.14. EXPAND ON句
+### 10.2.15. ORDER BY句
+### 10.2.16. WITH句
+### 10.2.17. 検索条件内のSUBQUERYの指定
+### 10.2.18. 相関subquery
+### 10.2.19. スカラー サブクエリー
+## 10.3. 外部データの操作
+### 10.3.1. 外部テーブルのクエリー
+### 10.3.2. 外部ファイルのクエリー
+### 10.3.3. WRITE_NOS
+## 10.4. 集合演算子
+### 10.4.1. SQL集合演算子
+### 10.4.2. 集合演算子のルール
+### 10.4.3. 集合演算子の優先順位
+### 10.4.4. ALLオプションの使用による重複行の保存
+### 10.4.5. 集合結果の属性
+### 10.4.6. 派生テーブルでの集合演算子
+### 10.4.7. SUBQUERYでの集合演算子
+### 10.4.8. INSERT ... SELECT文での集合演算子
+### 10.4.9. ビュー定義における集合演算子
+### 10.4.10. 集合演算子によって結合された問合わせ
+### 10.4.11. INTERSECT演算子
+### 10.4.12. MINUS/EXCEPT演算子
+### 10.4.13. UNION演算子
+## 10.5. 結合式
+### 10.5.1. 結合
+### 10.5.2. 内部結合
+### 10.5.3. 通常の内部結合
+### 10.5.4. 相互結合
+### 10.5.5. 自己結合
+### 10.5.6. 外部結合
+### 10.5.7. 外部結合の定義
+### 10.5.8. 外部結合の関係代数
+### 10.5.9. 左外部結合
+### 10.5.10. 右外部結合
+### 10.5.11. 完全外部結合
+### 10.5.12. 複数テーブルの結合
+### 10.5.13. 外部結合で使用するON句のコーディング
+### 10.5.14. 外部結合でのON句とWHERE句のコーディング
+### 10.5.15. 外部結合のケース スタディ
+### 10.5.16. ケース スタディの例
+### 10.5.17. 適切な応答セットを判別するための手法
+### 10.5.18. 外部結合を使用するための指針
+### 10.5.19. 構文規則
+### 10.5.20. 文の独立性のサポート
+### 10.5.21. NULL
+### 10.5.22. ABORT
+### 10.5.23. BEGIN TRANSACTION
+### 10.5.24. CALL
+### 10.5.25. CHECKPOINT
+### 10.5.26. COMMENT (コメント取得形式)
+### 10.5.27. COMMIT
+### 10.5.28. DELETE
+### 10.5.29. ECHO
+### 10.5.30. END TRANSACTION
+### 10.5.31. EXECUTE (マクロ形式)
+### 10.5.32. INSERT/INSERT ... SELECT
+### 10.5.33. LOCKINGリクエスト修飾子
+### 10.5.34. MERGE
+### 10.5.35. ROLLBACK
+### 10.5.36. UPDATE
+### 10.5.37. UPDATE (Upsert形式)
+### 10.5.38. USINGリクエスト修飾子
+### 10.5.39. 問合わせおよびワークロード分析の文
+### 10.5.40. COLLECT DEMOGRAPHICS
+### 10.5.41. COLLECT STATISTICS(QCD形式)
+### 10.5.42. DROP STATISTICS (QCD形式)
+### 10.5.43. DUMP EXPLAIN
+### 10.5.44. EXPLAINリクエスト修飾子
+### 10.5.45. INITIATE INDEX ANALYSIS
+### 10.5.46. INITIATE PARTITION ANALYSIS
+### 10.5.47. INSERT EXPLAIN
+### 10.5.48. RESTART INDEX ANALYSIS
+## 10.6. 表記規則
+### 10.6.1. 構文の読み方
+### 10.6.2. このマニュアルで使用している文字簡略表記
+## 10.7. パフォーマンスに関する考慮事項
+### 10.7.1. DML文の行数のログ
+### 10.7.2. INSERT ...SELECTリクエストの最適化
+### 10.7.3. バルクSQLエラー ロギング
+### 10.7.4. TOP n行
+### 10.7.5. 再帰的問合わせの使用
+### 10.7.6. サンプリング方式
+### 10.7.7. DISTINCTと複数DISTINCT集約
+### 10.7.8. マージ結合とパフォーマンス
+## 10.8. 追加情報
+### 10.8.1. Teradataリンク
